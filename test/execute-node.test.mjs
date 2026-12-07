@@ -32,13 +32,13 @@ test('each MeetStream operation sends the documented request shape', async () =>
 		{
 			parameters: {
 				operation: 'createBot',
-				meetingLink: 'https://meet.google.com/abc-defg-hij',
+				meetingLink: 'https://meet.google.com/qhv-rnzw-ktp',
 				botName: 'Recorder',
 			},
 			method: 'POST',
 			url: '/bots/create_bot',
 			body: {
-				meeting_link: 'https://meet.google.com/abc-defg-hij',
+				meeting_link: 'https://meet.google.com/qhv-rnzw-ktp',
 				bot_name: 'Recorder',
 				video_required: false,
 			},
@@ -98,7 +98,7 @@ test('Create Bot supports scheduling, callbacks, correlation, and post-call tran
 		executionContext(
 			{
 				operation: 'createBot',
-				meetingLink: 'https://meet.google.com/abc-defg-hij',
+				meetingLink: 'https://meet.google.com/qhv-rnzw-ktp',
 				botName: 'Calendar Recorder',
 				videoRequired: true,
 				callbackUrl: 'https://n8n.example/webhook/meetstream-events',
@@ -121,7 +121,7 @@ test('Create Bot supports scheduling, callbacks, correlation, and post-call tran
 	assert.equal(captured.returnFullResponse, true);
 	assert.equal(captured.ignoreHttpStatusErrors, true);
 	assert.deepEqual(captured.body, {
-		meeting_link: 'https://meet.google.com/abc-defg-hij',
+		meeting_link: 'https://meet.google.com/qhv-rnzw-ktp',
 		bot_name: 'Calendar Recorder',
 		video_required: true,
 		callback_url: 'https://n8n.example/webhook/meetstream-events',
@@ -156,7 +156,7 @@ test('an Idempotency-Key replay response is treated as a successful Create Bot r
 		executionContext(
 			{
 				operation: 'createBot',
-				meetingLink: 'https://meet.google.com/abc-defg-hij',
+				meetingLink: 'https://meet.google.com/qhv-rnzw-ktp',
 				botName: 'Recorder',
 				idempotencyKey: 'stable-request-key',
 			},
@@ -176,7 +176,7 @@ test('other HTTP errors are not hidden when idempotency handling is enabled', as
 			executionContext(
 				{
 					operation: 'createBot',
-					meetingLink: 'https://meet.google.com/abc-defg-hij',
+					meetingLink: 'https://meet.google.com/qhv-rnzw-ktp',
 					botName: 'Recorder',
 					idempotencyKey: 'stable-request-key',
 				},
@@ -193,7 +193,7 @@ test('Create Bot supports the documented live-transcription request shape', asyn
 		executionContext(
 			{
 				operation: 'createBot',
-				meetingLink: 'https://zoom.us/j/123456789',
+				meetingLink: 'https://zoom.us/j/95028437166',
 				botName: 'Live Notes',
 				transcriptionMode: 'live',
 				liveProvider: 'deepgram_streaming',
@@ -239,14 +239,14 @@ test('top-level array API responses are wrapped in a data property', async () =>
 test('invalid, blank, and unsupported inputs fail before an API request', async () => {
 	const invalidCases = [
 		{ operation: 'createBot', meetingLink: '' },
-		{ operation: 'createBot', meetingLink: 'http://meet.google.com/abc-defg-hij' },
-		{ operation: 'createBot', meetingLink: 'https://meet.google.com/abc-defg-hij', callbackUrl: 'http://localhost:5678/webhook/test' },
-		{ operation: 'createBot', meetingLink: 'https://meet.google.com/abc-defg-hij', joinAt: 'not-a-date' },
-		{ operation: 'createBot', meetingLink: 'https://meet.google.com/abc-defg-hij', customAttributes: '[]' },
-		{ operation: 'createBot', meetingLink: 'https://meet.google.com/abc-defg-hij', customAttributes: 'null' },
-		{ operation: 'createBot', meetingLink: 'https://meet.google.com/abc-defg-hij', transcriptionMode: 'live', liveWebhookUrl: '' },
-		{ operation: 'createBot', meetingLink: 'https://meet.google.com/abc-defg-hij', transcriptionMode: 'postCall', providerOptions: 'null' },
-		{ operation: 'createBot', meetingLink: 'https://meet.google.com/abc-defg-hij', deduplicationKey: 'line\nbreak' },
+		{ operation: 'createBot', meetingLink: 'http://meet.google.com/qhv-rnzw-ktp' },
+		{ operation: 'createBot', meetingLink: 'https://meet.google.com/qhv-rnzw-ktp', callbackUrl: 'http://localhost:5678/webhook/test' },
+		{ operation: 'createBot', meetingLink: 'https://meet.google.com/qhv-rnzw-ktp', joinAt: 'not-a-date' },
+		{ operation: 'createBot', meetingLink: 'https://meet.google.com/qhv-rnzw-ktp', customAttributes: '[]' },
+		{ operation: 'createBot', meetingLink: 'https://meet.google.com/qhv-rnzw-ktp', customAttributes: 'null' },
+		{ operation: 'createBot', meetingLink: 'https://meet.google.com/qhv-rnzw-ktp', transcriptionMode: 'live', liveWebhookUrl: '' },
+		{ operation: 'createBot', meetingLink: 'https://meet.google.com/qhv-rnzw-ktp', transcriptionMode: 'postCall', providerOptions: 'null' },
+		{ operation: 'createBot', meetingLink: 'https://meet.google.com/qhv-rnzw-ktp', deduplicationKey: 'line\nbreak' },
 		{ operation: 'getBot', botId: '   ' },
 		{ operation: 'getTranscript', transcriptId: '   ' },
 		{ operation: 'getSummary', botId: 'bot-1' },
@@ -307,7 +307,7 @@ test('idempotent creates surface authentication, rate-limit, and server errors w
 	for (const statusCode of [400, 401, 403, 404, 409, 429, 500, 503]) {
 		let requests = 0;
 		await assert.rejects(new MeetStream().execute.call(executionContext({
-			operation: 'createBot', meetingLink: 'https://meet.google.com/abc-defg-hij', idempotencyKey: 'test',
+			operation: 'createBot', meetingLink: 'https://meet.google.com/qhv-rnzw-ktp', idempotencyKey: 'test',
 		}, async () => {
 			requests++;
 			return { statusCode, body: { message: `HTTP ${statusCode}` } };

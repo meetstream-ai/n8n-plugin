@@ -102,7 +102,7 @@ test('calendar handles multiple events, cancelled events, unsafe URLs, and missi
 	const execute = events => runInNewContext(`(function () { ${node.parameters.jsCode}\n})()`, {
 		$input: { all: () => events.map(json => ({ json })) },
 	});
-	const event = { id: 'one', start: { dateTime: '2026-10-05T10:00:00Z' }, hangoutLink: 'https://meet.google.com/abc-defg-hij' };
+	const event = { id: 'one', start: { dateTime: '2026-10-05T10:00:00Z' }, hangoutLink: 'https://meet.google.com/qhv-rnzw-ktp' };
 	const result = execute([event, { ...event, id: 'two' }, { ...event, status: 'cancelled' }]);
 	assert.equal(result.length, 2);
 	assert.notEqual(result[0].json.deduplicationKey, result[1].json.deduplicationKey);
@@ -200,9 +200,9 @@ test('live turns use nonblank string fallbacks and preserve alternate speaker la
 
 test('failure alerts read the meeting link from wrapped and legacy bot details', () => {
 	const node = workflows.flatMap(w => w.nodes).find(n => n.name === 'Prepare failure alert');
-	for (const json of [{ bot_details: { MeetingLink: 'https://meet.google.com/abc-defg-hij' } }, { meeting_link: 'https://meet.google.com/abc-defg-hij' }]) {
-		assert.equal(run(node, json)[0].json.meeting_link, 'https://meet.google.com/abc-defg-hij');
-		assert.match(run(node, json)[0].json.body, /https:\/\/meet.google.com\/abc-defg-hij/);
+	for (const json of [{ bot_details: { MeetingLink: 'https://meet.google.com/qhv-rnzw-ktp' } }, { meeting_link: 'https://meet.google.com/qhv-rnzw-ktp' }]) {
+		assert.equal(run(node, json)[0].json.meeting_link, 'https://meet.google.com/qhv-rnzw-ktp');
+		assert.match(run(node, json)[0].json.body, /https:\/\/meet.google.com\/qhv-rnzw-ktp/);
 	}
 });
 

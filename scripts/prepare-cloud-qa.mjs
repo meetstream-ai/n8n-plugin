@@ -16,7 +16,7 @@ export async function buildTemplateQa() {
 		const cases = [];
 		const add = (label, json, count, options = {}) => cases.push({ label, json, count, ...options });
 		if (n.name === 'Extract meeting details') {
-			const event = { id: 'qa-event', start: { dateTime: '2026-10-20T10:00:00Z' }, hangoutLink: 'https://meet.google.com/abc-defg-hij' };
+			const event = { id: 'qa-event', start: { dateTime: '2026-10-20T10:00:00Z' }, hangoutLink: 'https://meet.google.com/qhv-rnzw-ktp' };
 			add('mixed batch', {}, 2, { items: [event, { ...event, id: 'qa-two', hangoutLink: 'https://company.zoom.us/j/123' }, { ...event, status: 'cancelled' }, { id: 'reminder' }] });
 			for (const link of ['https://meet.google.com.evil.example/test', 'http://zoom.us/j/123', 'https://user@zoom.us/j/123', 'https://zoom.us:444/j/123']) add('ignore unsafe URL: ' + link, {}, 0, { items: [{ ...event, hangoutLink: link }] });
 			add('missing deduplication ID', {}, 0, { items: [{ ...event, id: undefined }], error: true });
@@ -63,7 +63,7 @@ export async function buildTemplateQa() {
 			add('unsafe URL scheme', { video_url: 'http://storage.example.test/recording.mp4' }, 0, { error: true });
 		} else if (n.name === 'Prepare failure alert') {
 			add('missing API failure message', {}, 1, { contains: 'MeetStream needs attention' });
-			add('wrapped bot details meeting link', { bot_details: { MeetingLink: 'https://meet.google.com/abc-defg-hij' } }, 1, { contains: 'https://meet.google.com/abc-defg-hij' });
+			add('wrapped bot details meeting link', { bot_details: { MeetingLink: 'https://meet.google.com/qhv-rnzw-ktp' } }, 1, { contains: 'https://meet.google.com/qhv-rnzw-ktp' });
 		} else if (n.name === 'Validate and split action items') {
 			add('fenced action JSON', response('```json\n{"items":[{"task":" Send estimate ","evidence":"Send estimate."},null,{}]}\n```'), 1, { contains: 'Send estimate' });
 			add('reject invented action evidence', response('{"items":[{"task":"Send estimate","evidence":"Invented quote"}]}'), 0, { error: true });
