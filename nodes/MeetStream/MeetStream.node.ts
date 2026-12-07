@@ -126,7 +126,7 @@ export class MeetStream implements INodeType {
 					description: 'Requires a post-call transcript ID. Bots using meeting_captions expose caption artifacts instead.',
 				}], default: 'getTranscript',
 			},
-			{ displayName: 'Meeting Link', name: 'meetingLink', type: 'string', default: '', required: true, displayOptions: { show: { resource: ['bot'], operation: ['createBot'] } }, placeholder: 'https://meet.google.com/abc-defg-hij' },
+			{ displayName: 'Meeting Link', name: 'meetingLink', type: 'string', default: '', required: true, displayOptions: { show: { resource: ['bot'], operation: ['createBot'] } }, placeholder: 'https://meet.google.com/qhv-rnzw-ktp' },
 			{ displayName: 'Bot Name', name: 'botName', type: 'string', default: 'MeetStream Notetaker', displayOptions: { show: { resource: ['bot'], operation: ['createBot'] } } },
 			{
 				displayName: 'Record Video', name: 'videoRequired', type: 'boolean', default: false,
